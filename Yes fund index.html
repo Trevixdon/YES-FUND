@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YES FUND – Yoga Educational Support Fund | Kajiado North Constituency</title>
+  <meta name="description" content="YES FUND empowers children in Kajiado North Constituency through education, scholarships, and community support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #B8943F;
+      --gold-light: #D4AF6A;
+      --gold-pale: #F5EDD8;
+      --deep: #1A2232;
+      --deep-mid: #2C3A52;
+      --cream: #FAF7F2;
+      --cream-dark: #F0EAE0;
+      --text: #2C3A52;
+      --text-muted: #6B7A94;
+      --white: #FFFFFF;
+      --red-accent: #8B2E2E;
+      --green-accent: #2E5E3E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26, 34, 50, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      border-bottom: 1px solid rgba(184, 148, 63, 0.25);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--white); font-style: italic; }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--deep) !important;
+      padding: 8px 20px;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--deep) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(26,34,50,0.88) 0%, rgba(26,34,50,0.55) 60%, rgba(26,34,50,0.4) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 120px 10% 80px;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(184,148,63,0.5);
+      padding: 6px 16px; border-radius: 1px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em { color: var(--gold-light); font-style: italic; }
+
+    .hero p {
+      font-size: 17px; font-weight: 300;
+      color: rgba(255,255,255,0.82);
+      max-width: 520px;
+      margin-bottom: 44px;
+      line-height: 1.75;
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--deep);
+      padding: 15px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 400;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.45);
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(184,148,63,0.8), transparent);
+      animation: scrollpulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollpulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--deep);
+      padding: 40px 10%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-item {}
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 500;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-top: 8px;
+    }
+
+    /* SECTIONS */
+    section { padding: 96px 10%; }
+
+    .section-tag {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--deep);
+      margin-bottom: 20px;
+    }
+
+    h2 em { color: var(--gold); font-style: italic; }
+
+    .lead {
+      font-size: 17px; font-weight: 300;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* ABOUT */
+    .about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-main {
+      width: 100%; aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .about-img-accent {
+      position: absolute;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 2px;
+      bottom: -32px; right: -32px;
+      border: 6px solid var(--white);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    }
+
+    .about-gold-bar {
+      width: 48px; height: 3px;
+      background: var(--gold);
+      margin: 20px 0 28px;
+    }
+
+    .about-text p { color: var(--text-muted); margin-bottom: 16px; }
+
+    .about-values {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px; margin-top: 36px;
+    }
+
+    .value-card {
+      padding: 20px;
+      border: 1px solid var(--cream-dark);
+      border-radius: 2px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .value-card strong {
+      display: block; font-size: 13px; font-weight: 500;
+      color: var(--deep); margin-bottom: 6px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    .value-card span { font-size: 13px; color: var(--text-muted); }
+
+    /* PROGRAMS */
+    .programs { background: var(--cream); }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 56px;
+    }
+
+    .prog-card {
+      background: var(--white);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .prog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.09); }
+
+    .prog-img {
+      width: 100%; aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+
+    .prog-body { padding: 28px; }
+
+    .prog-icon {
+      width: 40px; height: 40px;
+      background: var(--gold-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .prog-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; }
+
+    .prog-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 500;
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+
+    .prog-body p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+    /* IMPACT */
+    .impact {
+      background: var(--deep);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact::before {
+      content: 'YES';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28rem; font-weight: 600;
+      color: rgba(255,255,255,0.025);
+      right: -4%; top: 50%; transform: translateY(-50%);
+      pointer-events: none; user-select: none;
+      line-height: 1;
+    }
+
+    .impact .section-tag { color: var(--gold-light); }
+    .impact h2 { color: var(--white); }
+    .impact h2 em { color: var(--gold-light); }
+    .impact .lead { color: rgba(255,255,255,0.6); }
+
+    .impact-quote {
+      margin-top: 60px;
+      padding: 48px;
+      border: 1px solid rgba(184,148,63,0.25);
+      border-left: 4px solid var(--gold);
+      background: rgba(255,255,255,0.03);
+      border-radius: 2px;
+      max-width: 720px;
+    }
+
+    .impact-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 400; font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .impact-quote cite {
+      font-size: 13px; font-style: normal;
+      color: var(--gold-light);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* GALLERY */
+    .gallery { background: var(--white); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+      margin-top: 56px;
+    }
+
+    .gallery-item {
+      overflow: hidden; border-radius: 2px;
+    }
+
+    .gallery-item.large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.03); }
+
+    .gallery-item.tall { aspect-ratio: unset; }
+    .gallery-item.large { min-height: 420px; }
+    .gallery-item:not(.large) { aspect-ratio: 4/3; }
+
+    /* DONATE */
+    .donate {
+      background: var(--gold-pale);
+      text-align: center;
+    }
+
+    .donate h2 { color: var(--deep); }
+    .donate .lead { margin: 0 auto 44px; text-align: center; }
+
+    .donate-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 48px;
+    }
+
+    .donate-card {
+      background: var(--white);
+      padding: 32px 24px;
+      border-radius: 2px;
+      border: 1px solid var(--cream-dark);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .donate-card:hover, .donate-card.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(184,148,63,0.15);
+    }
+
+    .donate-card .amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 500;
+      color: var(--gold);
+    }
+
+    .donate-card .impact-desc {
+      font-size: 13px; color: var(--text-muted);
+      margin-top: 8px; line-height: 1.6;
+    }
+
+    /* TEAM */
+    .team { background: var(--cream); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-top: 56px;
+    }
+
+    .team-card { text-align: center; }
+
+    .team-photo {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      border: 4px solid var(--gold-pale);
+      display: block;
+    }
+
+    .team-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 500;
+      color: var(--deep); margin-bottom: 4px;
+    }
+
+    .team-card span {
+      font-size: 12px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    .team-card p { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+
+    /* CONTACT */
+    .contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 60px;
+    }
+
+    .contact-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 500; color: var(--deep);
+      margin-bottom: 16px;
+    }
+
+    .contact-info p { color: var(--text-muted); margin-bottom: 32px; }
+
+    .contact-detail {
+      display: flex; gap: 14px; align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .c-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--gold-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .c-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+    .contact-detail div strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--deep); }
+    .contact-detail div span { font-size: 14px; color: var(--text-muted); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--gold); }
+
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep);
+      padding: 64px 10% 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.5);
+      font-size: 14px; margin-top: 16px;
+      max-width: 300px; line-height: 1.7;
+    }
+
+    .footer-brand .nav-logo { font-size: 26px; }
+
+    .footer-col h5 {
+      font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 13px; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 0 6%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      section { padding: 72px 6%; }
+      .hero-content { padding: 100px 6% 60px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-accent { display: none; }
+      .about-values { grid-template-columns: 1fr; }
+
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.large { grid-column: span 2; grid-row: span 1; min-height: 240px; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .stats-bar { padding: 40px 6%; }
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">YES <span>FUND</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#donate" class="nav-cta">Donate</a></li>
+  </ul>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Kajiado North Constituency, Kenya</div>
+    <h1>Empowering<br><em>Tomorrow's</em><br>Leaders</h1>
+    <p>The Yoga Educational Support Fund (YES FUND) provides access to quality education for children and youth in Kajiado North Constituency — because every child deserves the chance to learn and grow.</p>
+    <div class="hero-btns">
+      <a href="#donate" class="btn-primary">Support a Child</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item fade-up">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Children Supported</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">12</div>
+    <div class="stat-label">Schools Reached</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">8</div>
+    <div class="stat-label">Years of Service</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">92%</div>
+    <div class="stat-label">Completion Rate</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <span class="section-tag">Who We Are</span>
+  <h2>Education as a<br><em>Foundation</em> for Life</h2>
+  <div class="about-grid">
+    <div class="about-img-wrap fade-up">
+      <img
+        src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?w=800&q=80"
+        alt="Children in Kajiado County learning"
+        class="about-img-main"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1529390079861-591de354fafa?w=500&q=80"
+        alt="YES FUND community activity"
+        class="about-img-accent"
+      />
+    </div>
+    <div class="about-text fade-up">
+      <p>YES FUND — the <strong>Yoga Educational Support Fund</strong> — was established to address the educational inequalities faced by children across Kajiado North Constituency. In a region where cultural, economic, and geographic barriers often cut short a child's schooling, we step in to bridge the gap.</p>
+      <p>We work directly with families, schools, and community leaders to ensure that no child is left behind due to lack of resources. From school fees and uniforms to mentorship and psychosocial support, we walk alongside every child we serve.</p>
+      <div class="about-gold-bar"></div>
+      <div class="about-values">
+        <div class="value-card">
+          <strong>Our Mission</strong>
+          <span>To provide equitable educational access to every child in Kajiado North Constituency.</span>
+        </div>
+        <div class="value-card">
+          <strong>Our Vision</strong>
+          <span>A Kajiado North where every child completes their education and thrives.</span>
+        </div>
+        <div class="value-card">
+          <strong>Community</strong>
+          <span>We partner with local communities, not work around them.</span>
+        </div>
+        <div class="value-card">
+          <strong>Accountability</strong>
+          <span>Every shilling donated is tracked and reported transparently.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <span class="section-tag">What We Do</span>
+  <h2>Our <em>Programs</em></h2>
+  <p class="lead">We take a holistic approach — addressing financial, material, and emotional needs to give each child a genuine chance at success.</p>
+
+  <div class="programs-grid">
+    <div class="prog-card fade-up">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Scholarship program" class="prog-img" />
+      <div class="prog-body">
+        <div class="prog-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z"/></svg>
+        </div>
+        <h3>Scholarships</h3>
+        <p>Full and partial scholarship coverage for primary and secondary school fees, ensuring no pupil misses class due to financial hardship.</p>
+      </div>
+    </div>
+
+    <div class="prog-card fade-up">
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80" alt="Learning materials" class="prog-img" />
+      <div class="prog-body">
+        <div class="prog-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <h3>Learning Materials</h3>
+        <p>Distribution of textbooks, notebooks, uniforms, and stationery so every enrolled child has the tools to succeed in the classroom.</p>
+      </div>
+    </div>
+
+    <div class="prog-card fade-up">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80" alt="Mentorship" class="prog-img" />
+      <div class="prog-body">
+        <div class="prog-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Mentorship</h3>
+        <p>Dedicated mentors from local communities guide children through academic challenges, career aspirations, and life skills development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <span class="section-tag">Why It Matters</span>
+  <h2>The Change<br>We Are <em>Creating</em></h2>
+  <p class="lead">Every investment in a child's education ripples through their family, community, and future generations. Here is what that looks like in Kajiado North Constituency.</p>
+
+  <div class="impact-quote fade-up">
+    <blockquote>"When YES FUND paid my daughter's school fees, I knew she would have a future I never had. She is now the first in our family to reach Form Four."</blockquote>
+    <cite>— Parent, Kajiado North</cite>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <span class="section-tag">Our Community</span>
+  <h2>Life in <em>Kajiado North</em></h2>
+  <p class="lead">Moments from our schools, communities, and the children whose lives we are privileged to be part of.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item large">
+      <img src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?w=900&q=80" alt="Children in Kajiado school" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Child learning" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1529390079861-591de354fafa?w=600&q=80" alt="Community activity" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80" alt="Books and learning materials" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80" alt="Mentorship session" />
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate" id="donate">
+  <span class="section-tag">Make a Difference</span>
+  <h2>Support a <em>Child Today</em></h2>
+  <p class="lead">Your contribution — however small — changes the trajectory of a child's life. Choose an amount below or give what you can.</p>
+
+  <div class="donate-cards">
+    <div class="donate-card" onclick="selectAmount(this)">
+      <div class="amount">KES 500</div>
+      <div class="impact-desc">Provides a full set of stationery for one child for a term.</div>
+    </div>
+    <div class="donate-card" onclick="selectAmount(this)">
+      <div class="amount">KES 2,000</div>
+      <div class="impact-desc">Covers school uniform and shoes for one student.</div>
+    </div>
+    <div class="donate-card active" onclick="selectAmount(this)">
+      <div class="amount">KES 5,000</div>
+      <div class="impact-desc">Pays one term's school fees for a sponsored child.</div>
+    </div>
+    <div class="donate-card" onclick="selectAmount(this)">
+      <div class="amount">KES 20,000</div>
+      <div class="impact-desc">Fully sponsors a child's education for an entire year.</div>
+    </div>
+  </div>
+
+  <a href="#contact" class="btn-primary">Donate Now</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <span class="section-tag">Get in Touch</span>
+  <h2>Partner With <em>Us</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <h3>We would love to hear from you</h3>
+      <p>Whether you want to donate, volunteer, partner, or simply learn more — reach out and one of our team will be in touch promptly.</p>
+
+      <div class="contact-detail">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <strong>Location</strong>
+          <span>Kajiado North Constituency, Kenya</span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <strong>Email</strong>
+          <span>info@yesfund.org</span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.82a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        </div>
+        <div>
+          <strong>Phone / WhatsApp</strong>
+          <span>+254 700 000 000</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form fade-up" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <input type="text" placeholder="First Name" required />
+        <input type="text" placeholder="Last Name" required />
+      </div>
+      <input type="email" placeholder="Email Address" required />
+      <input type="tel" placeholder="Phone / WhatsApp (optional)" />
+      <select>
+        <option value="" disabled selected>How can we help?</option>
+        <option>I want to donate</option>
+        <option>I want to volunteer</option>
+        <option>Partnership inquiry</option>
+        <option>Media / Press</option>
+        <option>Other</option>
+      </select>
+      <textarea placeholder="Tell us more…"></textarea>
+      <button type="submit" class="btn-primary" style="cursor:pointer; border:none; font-family:'DM Sans',sans-serif;">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">YES <span>FUND</span></a>
+      <p>Yoga Educational Support Fund — empowering children across Kajiado North Constituency through quality education, scholarships, and community-led support since 2017.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#donate">Donate</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:info@yesfund.org">info@yesfund.org</a></li>
+        <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+        <li><a href="#">Kajiado North Constituency, Kenya</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 YES FUND — Yoga Educational Support Fund. All rights reserved.</p>
+    <p style="color:rgba(255,255,255,0.2); font-size:12px;">Registered NGO · Kajiado North Constituency</p>
+  </div>
+</footer>
+
+<script>
+  /* Fade-in on scroll */
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  /* Donate card selection */
+  function selectAmount(el) {
+    document.querySelectorAll('.donate-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  /* Form submission */
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#2E5E3E';
+    setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; e.target.reset(); }, 3500);
+  }
+</script>
+</body>
+</html>
